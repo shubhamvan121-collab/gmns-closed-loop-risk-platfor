@@ -1,0 +1,123 @@
+{
+  "snapshot_date": "2026-12-17 23:59:59",
+  "total_checks": 23,
+  "passed": 23,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "PK_merchants.merchant_id",
+      "status": "PASS",
+      "detail": "rows=1,000"
+    },
+    {
+      "check": "PK_cardholders.cardholder_id",
+      "status": "PASS",
+      "detail": "rows=5,000"
+    },
+    {
+      "check": "PK_transactions.txn_id",
+      "status": "PASS",
+      "detail": "rows=105,941"
+    },
+    {
+      "check": "PK_invoices.invoice_id",
+      "status": "PASS",
+      "detail": "rows=21,225"
+    },
+    {
+      "check": "PK_delivery_events.delivery_id",
+      "status": "PASS",
+      "detail": "rows=50,990"
+    },
+    {
+      "check": "PK_disputes_chargebacks.dispute_id",
+      "status": "PASS",
+      "detail": "rows=2,391"
+    },
+    {
+      "check": "FK_txns.merchant_id",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "FK_txns.cardholder_id",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "FK_invoices.txn_id",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "FK_delivery.txn_id",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "FK_disputes.txn_id",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "COND_NULL_domain_age_days",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "COND_NULL_shipping_pin_prefix",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "COND_NULL_delivery_ts",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "MATH_price_discount_consistency",
+      "status": "PASS",
+      "detail": "max_diff=0.0050"
+    },
+    {
+      "check": "RANGE_amount_positive",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "RANGE_discount_pct",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "RANGE_card_util_pct",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "RANGE_merchant_rating",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "TIME_txn_after_onboarding",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "TIME_txn_not_future",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "TIME_dispute_after_txn",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "GOV_no_raw_pii_leaks",
+      "status": "PASS",
+      "detail": "hits=0"
+    }
+  ]
+}

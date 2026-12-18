@@ -1,0 +1,84 @@
+table_name,column_name,dtype,null_pct,classification,governance_note
+merchants,merchant_id,object,0.0,INTERNAL,Transactional / analytical field
+merchants,merchant_name,object,0.0,INTERNAL,Transactional / analytical field
+merchants,merchant_contact_hash,object,0.0,MASKED_PII,SHA-256 salted hash
+merchants,merchant_gstin_hash,object,0.0,MASKED_PII,SHA-256 salted hash
+merchants,mcc_category,object,0.0,INTERNAL,Transactional / analytical field
+merchants,city,object,0.0,INTERNAL,Transactional / analytical field
+merchants,state,object,0.0,INTERNAL,Transactional / analytical field
+merchants,primary_pin_prefix,object,0.0,INTERNAL,Transactional / analytical field
+merchants,channel_type,object,0.0,INTERNAL,Transactional / analytical field
+merchants,has_website,bool,0.0,INTERNAL,Transactional / analytical field
+merchants,onboarding_date,datetime64[ns],0.0,INTERNAL,Transactional / analytical field
+merchants,domain_age_days,float64,36.0,INTERNAL,Transactional / analytical field
+merchants,avg_rating,float64,0.0,INTERNAL,Transactional / analytical field
+merchants,review_count,int64,0.0,INTERNAL,Transactional / analytical field
+merchants,typical_ticket_median,float64,0.0,INTERNAL,Transactional / analytical field
+merchants,category_normal_margin_pct,float64,0.0,INTERNAL,Transactional / analytical field
+merchants,category_max_normal_discount_pct,float64,0.0,INTERNAL,Transactional / analytical field
+merchants,historical_trust_score,float64,0.0,INTERNAL,Transactional / analytical field
+merchants,merchant_archetype_gt,object,0.0,EVAL_ONLY,Ground truth - never model feature
+cardholders,cardholder_id,object,0.0,INTERNAL,Transactional / analytical field
+cardholders,cardholder_name_hash,object,0.0,MASKED_PII,SHA-256 salted hash
+cardholders,phone_hash,object,0.0,MASKED_PII,SHA-256 salted hash
+cardholders,email_hash,object,0.0,MASKED_PII,SHA-256 salted hash
+cardholders,city,object,0.0,INTERNAL,Transactional / analytical field
+cardholders,state,object,0.0,INTERNAL,Transactional / analytical field
+cardholders,home_pin_prefix,object,0.0,INTERNAL,Transactional / analytical field
+cardholders,card_tier,object,0.0,INTERNAL,Transactional / analytical field
+cardholders,credit_limit_inr,float64,0.0,INTERNAL,Transactional / analytical field
+cardholders,current_balance_inr,float64,0.0,INTERNAL,Transactional / analytical field
+cardholders,credit_util_pct,float64,0.0,INTERNAL,Transactional / analytical field
+cardholders,min_due_only_months_6m,int64,0.0,INTERNAL,Transactional / analytical field
+cardholders,billing_due_day,int64,0.0,INTERNAL,Transactional / analytical field
+cardholders,tenure_months,int64,0.0,INTERNAL,Transactional / analytical field
+cardholders,cardholder_archetype_gt,object,0.0,EVAL_ONLY,Ground truth - never model feature
+transactions,txn_id,object,0.0,INTERNAL,Transactional / analytical field
+transactions,txn_timestamp,datetime64[ns],0.0,INTERNAL,Transactional / analytical field
+transactions,merchant_id,object,0.0,INTERNAL,Transactional / analytical field
+transactions,cardholder_id,object,0.0,INTERNAL,Transactional / analytical field
+transactions,channel,object,0.0,INTERNAL,Transactional / analytical field
+transactions,list_price_inr,float64,0.0,INTERNAL,Transactional / analytical field
+transactions,discount_pct,float64,0.0,INTERNAL,Transactional / analytical field
+transactions,amount_inr,float64,0.0,INTERNAL,Transactional / analytical field
+transactions,is_festive_season,int8,0.0,INTERNAL,Transactional / analytical field
+transactions,promised_delivery_days,int32,0.0,INTERNAL,Transactional / analytical field
+transactions,card_util_at_txn_pct,float64,0.0,INTERNAL,Transactional / analytical field
+transactions,shipping_pin_prefix,object,51.87,INTERNAL,Transactional / analytical field
+transactions,is_hard_negative_trap,int8,0.0,EVAL_ONLY,Genuine festive/bulk trap flag
+transactions,is_fraud_gt,int8,0.0,EVAL_ONLY,Target label for validation only
+transactions,fraud_type_gt,object,0.0,EVAL_ONLY,Fraud typology for validation only
+transactions,days_to_due_date,int32,0.0,INTERNAL,Transactional / analytical field
+invoices,invoice_id,object,0.0,INTERNAL,Transactional / analytical field
+invoices,txn_id,object,0.0,INTERNAL,Transactional / analytical field
+invoices,invoice_requested_ts,datetime64[ns],0.0,INTERNAL,Transactional / analytical field
+invoices,invoice_uploaded,bool,0.0,INTERNAL,Transactional / analytical field
+invoices,upload_delay_hours,float64,15.04,INTERNAL,Transactional / analytical field
+invoices,gstin_valid,bool,0.0,INTERNAL,Transactional / analytical field
+invoices,merchant_name_match,bool,0.0,INTERNAL,Transactional / analytical field
+invoices,amount_match,bool,0.0,INTERNAL,Transactional / analytical field
+invoices,date_match,bool,0.0,INTERNAL,Transactional / analytical field
+invoices,item_sku_present,bool,0.0,INTERNAL,Transactional / analytical field
+invoices,invoice_verification_status,object,0.0,INTERNAL,Transactional / analytical field
+delivery_events,delivery_id,object,0.0,INTERNAL,Transactional / analytical field
+delivery_events,txn_id,object,0.0,INTERNAL,Transactional / analytical field
+delivery_events,courier_partner,object,0.0,INTERNAL,Transactional / analytical field
+delivery_events,courier_status,object,0.0,INTERNAL,Transactional / analytical field
+delivery_events,dispatch_ts,datetime64[ns],3.5,INTERNAL,Transactional / analytical field
+delivery_events,delivery_ts,datetime64[ns],13.68,INTERNAL,Transactional / analytical field
+delivery_events,actual_delivery_days,float64,13.68,INTERNAL,Transactional / analytical field
+delivery_events,pin_code_match,bool,0.0,INTERNAL,Transactional / analytical field
+delivery_events,otp_verified,bool,0.0,INTERNAL,Transactional / analytical field
+delivery_events,issue_raised,bool,0.0,INTERNAL,Transactional / analytical field
+delivery_events,issue_type,object,0.0,INTERNAL,Transactional / analytical field
+delivery_events,hours_to_issue_report,float64,96.95,INTERNAL,Transactional / analytical field
+delivery_events,settlement_window_hours,float64,17.31,INTERNAL,Transactional / analytical field
+delivery_events,escrow_outcome_sim,object,0.0,INTERNAL,Transactional / analytical field
+delivery_events,late_dispute_after_release,bool,0.0,INTERNAL,Transactional / analytical field
+disputes_chargebacks,dispute_id,object,0.0,INTERNAL,Transactional / analytical field
+disputes_chargebacks,txn_id,object,0.0,INTERNAL,Transactional / analytical field
+disputes_chargebacks,dispute_date,datetime64[ns],0.0,INTERNAL,Transactional / analytical field
+disputes_chargebacks,days_after_txn,int32,0.0,INTERNAL,Transactional / analytical field
+disputes_chargebacks,dispute_reason,object,0.0,INTERNAL,Transactional / analytical field
+disputes_chargebacks,disputed_amount_inr,float64,0.0,INTERNAL,Transactional / analytical field
+disputes_chargebacks,dispute_status,object,0.0,INTERNAL,Transactional / analytical field
