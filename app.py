@@ -38,17 +38,6 @@ def fmt_inr(val: float) -> str:
         return f"{sign}₹{av / 1e5:.2f} L"
     return f"{sign}₹{av:,.0f}"
 
-
-@st.cache_data
-def load_all_data():
-def _resolve_repo_file(rel_path: str) -> str:
-    base = os.path.basename(rel_path)
-    for candidate in (rel_path, base, os.path.join("app_data", base)):
-        if os.path.exists(candidate):
-            return candidate
-    return rel_path
-
-
 @st.cache_data
 def _resolve_repo_file(rel_path: str) -> str:
     base = os.path.basename(rel_path)
