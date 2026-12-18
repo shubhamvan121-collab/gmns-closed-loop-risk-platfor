@@ -41,22 +41,47 @@ def fmt_inr(val: float) -> str:
 
 @st.cache_data
 def load_all_data():
-    df = pd.read_parquet("app_data/scored_transactions.parquet")
+def _resolve_repo_file(rel_path: str) -> str:
+    base = os.path.basename(rel_path)
+    for candidate in (rel_path, base, os.path.join("app_data", base)):
+        if os.path.exists(candidate):
+            return candidate
+    return rel_path
+
+
+@st.cache_data
+def _resolve_repo_file(rel_path: str) -> str:
+    base = os.path.basename(rel_path)
+    for candidate in (rel_path, base, os.path.join("app_data", base)):
+        if os.path.exists(candidate):
+            return candidate
+    return rel_path
+
+
+@st.cache_data
+def load_all_data():
+    scored_path = _resolve_repo_file("app_data/scored_transactions.parquet")
+    df = pd.read_parquet(scored_path)
     df["txn_timestamp"] = pd.to_datetime(df["txn_timestamp"])
-    merch = pd.read_parquet("app_data/merchant_risk_summary.parquet")
-    curve = pd.read_csv("app_data/policy_tradeoff_curve.csv")
-    with open("app_data/model_metrics.json", "r") as f:
+
+    merch = pd.read_parquet(_resolve_repo_file("app_data/merchant_risk_summary.parquet"))
+    curve = pd.read_csv(_resolve_repo_file("app_data/policy_tradeoff_curve.csv"))
+
+    with open(_resolve_repo_file("app_data/model_metrics.json"), "r") as f:
         metrics = json.load(f)
+
     dq = {}
-    if os.path.exists("app_data/dq_report.json"):
-        with open("app_data/dq_report.json", "r") as f:
+    dq_path = _resolve_repo_file("app_data/dq_report.json")
+    if os.path.exists(dq_path):
+        with open(dq_path, "r") as f:
             dq = json.load(f)
+
     ddict = pd.DataFrame()
-    if os.path.exists("app_data/data_dictionary.csv"):
-        ddict = pd.read_csv("app_data/data_dictionary.csv")
+    ddict_path = _resolve_repo_file("app_data/data_dictionary.csv")
+    if os.path.exists(ddict_path):
+        ddict = pd.read_csv(ddict_path)
+
     return df, merch, curve, metrics, dq, ddict
-
-
 def get_gemini_key() -> str:
     try:
         if "GEMINI_API_KEY" in st.secrets and st.secrets["GEMINI_API_KEY"]:
